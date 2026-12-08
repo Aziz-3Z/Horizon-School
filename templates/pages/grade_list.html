@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Grades - Horizon School{% endblock %}
+
+{% block content %}
+<h2>Student Grades</h2>
+
+<a href="{% url 'grade_create' %}">Add Grade</a>
+
+{% if grades %}
+    <ul>
+        {% for grade in grades %}
+            <li>
+                {{ grade.student.name }} -
+                {{ grade.subject }} -
+                {{ grade.score }} -
+                {{ grade.date }}
+                <a href="{% url 'grade_detail' grade.id %}">View</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No grades yet.</p>
+{% endif %}
+{% endblock %}

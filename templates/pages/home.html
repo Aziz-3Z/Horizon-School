@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home - Horizon School{% endblock %}
+
+{% block content %}
+
+        <h2>Welcome to Horizon School</h2>
+
+        <p>Learning today, Leading tomorrow.</p>
+        
+        <p>
+            <a href="/login/">Register / Login</a>
+        </p>
+        <h2>Our School</h2>
+<img src="{% static 'images/School.png' %}" alt="Horizon School building" width="350">
+
+<h2 id="schedule">Today's Schedule</h2>
+
+    <table border="1">
+    <tr>
+        <th>Time</th>
+        <th>Subject</th>
+        <th>Room</th>
+    </tr>
+
+    <tr>
+        <td>8:00 AM</td>
+        <td>Mathematics</td>
+        <td>Room 12</td>
+    </tr>
+    <tr>
+
+        <td>9:30 AM</td>
+        <td>English</td>
+        <td>Room 8</td>
+    </tr>
+    <tr>
+        <td>11:00 AM</td>
+        <td>Science</td>
+        <td>Room 5</td>
+    </tr>
+
+    </table>
+
+    <h2>Member Pages</h2>
+<p>Available after Member Login</p>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Attendance</h3>
+        <p>Daily attendance record</p>
+    </div>
+
+    <div class="card">
+        <h3>Schedule</h3>
+        <p>Classes and rooms</p>
+    </div>
+
+    <div class="card">
+        <h3>Grades</h3>
+        <p>Scores and remarks</p>
+    </div>
+
+    <div class="card">
+        <h3>Notifications / Alerts</h3>
+        <p>School updates</p>
+    </div>
+
+</div>
+
+<form action="/login/">
+    <button class="button" type="submit">Member Login</button>
+</form>
+
+    {% endblock %}

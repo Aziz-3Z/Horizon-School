@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Horizon School{% endblock %}
+
+{% block content %}
+<h2>My Dashboard</h2>
+
+<div class="smart-card">
+    <h3>My Average Grade</h3>
+
+    {% if records %}
+        <p class="smart-value">{{ smart_value }}</p>
+    {% endif %}
+
+    <p class="alert alert-{{ message_color }}">
+        {{ message }}
+    </p>
+</div>
+
+<a href="{% url 'grade_list' %}">View My Grades</a>
+{% endblock %}

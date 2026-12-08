@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Grade Details - Horizon School{% endblock %}
+
+{% block content %}
+<h2>Grade Details</h2>
+
+<p>Student: {{ grade.student.name }}</p>
+<p>Subject: {{ grade.subject }}</p>
+<p>Score: {{ grade.score }}</p>
+<p>Date: {{ grade.date }}</p>
+
+<a href="{% url 'grade_update' grade.id %}">Edit</a>
+<a href="{% url 'grade_delete' grade.id %}">Delete</a>
+<a href="{% url 'grade_list' %}">Back to Grades</a>
+{% endblock %}

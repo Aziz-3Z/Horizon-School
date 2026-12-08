@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Grade - Horizon School{% endblock %}
+
+{% block content %}
+<h2>Delete Grade</h2>
+
+<p>Are you sure you want to delete this grade?</p>
+<p>{{ grade.student.name }} - {{ grade.subject }} - {{ grade.score }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+</form>
+
+<a href="{% url 'grade_detail' grade.id %}">Cancel</a>
+{% endblock %}
